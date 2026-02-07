@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base layer - smooth scrolling and selection styling */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+    @apply text-slate-200;
+    @apply bg-slate-950;
+  }
+
+  ::selection {
+    @apply bg-primary-500/30 text-white;
+  }
+}
+
+/* Component layer - reusable utility classes */
+@layer components {
+  /* Section container for consistent spacing */
+  .section-container {
+    @apply max-w-6xl mx-auto px-6 py-16 md:py-24;
+  }
+
+  /* Section heading style */
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-white mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-primary-400 text-sm font-mono uppercase tracking-wider mb-2;
+  }
+
+  /* Glass-morphism card effect */
+  .glass-card {
+    @apply bg-slate-800/40 backdrop-blur-sm border border-slate-700/50 rounded-xl;
+  }
+
+  /* Primary button style */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium
+           bg-primary-500 text-white hover:bg-primary-600
+           transition-all duration-300 hover:scale-105 active:scale-95;
+  }
+
+  /* Secondary/outline button */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium
+           border-2 border-primary-500 text-primary-400 hover:bg-primary-500/10
+           transition-all duration-300 hover:scale-105 active:scale-95;
+  }
+}
